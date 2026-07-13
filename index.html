@@ -1,0 +1,851 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرح مسائل الفيزياء التفاعلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --navy: #1E3A5F;
+    --navy-light: #2E5A8F;
+    --text: #2C2C2C;
+    --text-light: #5A5A5A;
+    --white: #FFFFFF;
+    --shadow: rgba(30, 58, 95, 0.1);
+  }
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Noto Naskh Arabic', serif;
+    background: var(--cream);
+    color: var(--text);
+    direction: rtl;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+  .header {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 40px var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+  
+  .header h1 {
+    color: var(--gold-light);
+    font-size: 2.2rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .header p {
+    color: rgba(255,255,255,0.7);
+    margin-top: 10px;
+    font-size: 1.1rem;
+  }
+  
+  .tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    justify-content: center;
+  }
+  
+  .tab-btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 15px;
+    background: var(--white);
+    color: var(--navy);
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+  
+  .tab-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--shadow);
+  }
+  
+  .tab-btn.active {
+    background: var(--navy);
+    color: var(--gold-light);
+  }
+  
+  .tab-btn.active::after { transform: scaleX(1); }
+  
+  .content-area {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 40px var(--shadow);
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .content-area::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px; height: 100%;
+    background: linear-gradient(to bottom, var(--gold), var(--navy));
+  }
+  
+  .question-box {
+    background: linear-gradient(135deg, #FFF9E6 0%, #FFF5D6 100%);
+    border-right: 4px solid var(--gold);
+    border-radius: 15px;
+    padding: 20px 25px;
+    margin-bottom: 25px;
+    position: relative;
+  }
+  
+  .question-box::before {
+    content: '❓';
+    position: absolute;
+    top: 15px; left: 20px;
+    font-size: 1.5rem;
+    opacity: 0.3;
+  }
+  
+  .question-box h3 {
+    color: var(--navy);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  
+  .question-box p {
+    color: var(--text);
+    line-height: 2;
+    font-size: 1.05rem;
+  }
+  
+  .math-inline {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+  }
+  
+  .step-card {
+    background: var(--cream);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-right: 3px solid var(--navy);
+    opacity: 0;
+    transform: translateX(30px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+  
+  .step-card.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  .step-card::before {
+    content: attr(data-step);
+    position: absolute;
+    top: -12px; right: 20px;
+    background: var(--gold);
+    color: var(--navy);
+    width: 35px; height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 10px rgba(201,168,76,0.3);
+  }
+  
+  .step-card h4 {
+    color: var(--navy);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    margin-top: 10px;
+    font-weight: 700;
+  }
+  
+  .step-card p, .step-card li {
+    color: var(--text);
+    line-height: 2;
+    font-size: 1rem;
+  }
+  
+  .step-card ul { padding-right: 20px; }
+  .step-card li { margin-bottom: 8px; }
+  
+  .math-box {
+    background: var(--white);
+    border: 2px solid var(--gold-light);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    text-align: center;
+    font-family: 'Times New Roman', serif;
+    font-size: 1.3rem;
+    color: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .math-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--navy));
+  }
+  
+  .math-box .highlight {
+    color: var(--gold);
+    font-weight: bold;
+  }
+  
+  .graph-container {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+  }
+  
+  .graph-title {
+    text-align: center;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+  }
+  
+  .audio-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 15px 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px var(--shadow);
+  }
+  
+  .audio-btn {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .audio-btn:hover {
+    background: var(--gold);
+    color: var(--navy);
+    transform: scale(1.1);
+  }
+  
+  .audio-btn.playing {
+    background: var(--gold);
+    color: var(--navy);
+    animation: pulse-btn 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-btn {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(201,168,76,0); }
+  }
+  
+  .audio-text {
+    color: var(--gold-light);
+    font-size: 1rem;
+    flex: 1;
+  }
+  
+  .nav-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid var(--cream);
+  }
+  
+  .nav-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 12px;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .nav-btn:hover {
+    background: var(--navy-light);
+    transform: translateX(-3px);
+  }
+  
+  .nav-btn.next:hover { transform: translateX(3px); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--cream);
+    border-radius: 3px;
+    margin: 0 20px;
+    overflow: hidden;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--navy));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  
+  .step-counter {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    min-width: 80px;
+    text-align: center;
+  }
+  
+  .result-box {
+    background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+    border: 2px solid #4CAF50;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .result-box::before {
+    content: '✓';
+    position: absolute;
+    top: 10px; left: 20px;
+    font-size: 3rem;
+    color: #4CAF50;
+    opacity: 0.2;
+  }
+  
+  .result-box h3 {
+    color: #2E7D32;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+  }
+  
+  .result-value {
+    font-size: 2rem;
+    color: var(--navy);
+    font-weight: 700;
+    font-family: 'Times New Roman', serif;
+  }
+  
+  canvas {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+  
+  .hidden { display: none !important; }
+  
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .fade-in { animation: fadeInUp 0.6s ease forwards; }
+  
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.5rem; }
+    .tabs { flex-direction: column; }
+    .tab-btn { width: 100%; }
+    .content-area { padding: 20px; }
+    .nav-controls { flex-wrap: wrap; gap: 10px; }
+    .progress-bar { order: 3; width: 100%; margin: 10px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>📚 شرح مسائل الفيزياء التفاعلي</h1>
+    <p>حركة الجسيمات وتحليل الرسوم البيانية</p>
+  </div>
+  
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">السؤال الأول</button>
+    <button class="tab-btn" onclick="switchTab(1)">السؤال الثاني</button>
+  </div>
+  
+  <div class="content-area" id="contentArea">
+    
+    <!-- QUESTION 1 -->
+    <div id="q1-content">
+      <div class="question-box">
+        <h3>السؤال الأول: العلاقات بين المتغيرات</h3>
+        <p>جسم يتحرك في خط مستقيم تبعاً للعلاقة <span class="math-inline">x = k(1 - e<sup>-kt</sup>)</span> حيث <span class="math-inline">k</span> ثابت، <span class="math-inline">x</span> المسافة من نقطة الأصل، <span class="math-inline">t</span> الزمن. أوجد العلاقات الآتية: <span class="math-inline">(v, t)</span>، <span class="math-inline">(v, x)</span>، <span class="math-inline">(f, x)</span> حيث <span class="math-inline">v</span> السرعة، <span class="math-inline">f</span> المجلة.</p>
+      </div>
+      
+      <div class="audio-bar">
+        <button class="audio-btn" id="audioBtn1" onclick="toggleSpeech(1)">▶</button>
+        <span class="audio-text" id="audioText1">اضغط للاستماع للشرح الصوتي</span>
+      </div>
+      
+      <div id="q1-steps">
+        <div class="step-card" data-step="1">
+          <h4>الخطوة الأولى: إيجاد العلاقة (v, t)</h4>
+          <p>السرعة هي المشتقة الأولى للإزاحة بالنسبة للزمن:</p>
+          <div class="math-box">
+            v = dx/dt = d/dt [k(1 - e<sup>-kt</sup>)]<br><br>
+            <span class="highlight">v = k² · e<sup>-kt</sup></span>
+          </div>
+          <p>✅ إذن العلاقة بين السرعة والزمن: <span class="math-inline">v = k²e<sup>-kt</sup></span></p>
+        </div>
+        
+        <div class="step-card" data-step="2">
+          <h4>الخطوة الثانية: إيجاد العلاقة (v, x)</h4>
+          <p>من المعادلة الأصلية:</p>
+          <div class="math-box">
+            x = k - ke<sup>-kt</sup><br>
+            ke<sup>-kt</sup> = k - x<br><br>
+            <span class="highlight">v = k(k - x)</span>
+          </div>
+          <p>✅ إذن العلاقة بين السرعة والإزاحة: <span class="math-inline">v = k(k - x)</span></p>
+        </div>
+        
+        <div class="step-card" data-step="3">
+          <h4>الخطوة الثالثة: إيجاد العلاقة (f, x)</h4>
+          <p>المجلة = السرعة × dv/dx:</p>
+          <div class="math-box">
+            f = v · dv/dx = k(k-x) · (-k)<br><br>
+            <span class="highlight">f = -k²(k - x)</span>
+          </div>
+          <p>✅ إذن العلاقة بين المجلة والإزاحة: <span class="math-inline">f = -k²(k - x)</span></p>
+        </div>
+        
+        <div class="result-box">
+          <h3>🎯 النتيجة النهائية</h3>
+          <div class="result-value">
+            (v,t): v = k²e<sup>-kt</sup> &nbsp;|&nbsp; (v,x): v = k(k-x) &nbsp;|&nbsp; (f,x): f = -k²(k-x)
+          </div>
+        </div>
+      </div>
+      
+      <div class="nav-controls">
+        <button class="nav-btn" id="prev1" onclick="prevStep(1)" disabled>← السابق</button>
+        <div class="progress-bar"><div class="progress-fill" id="progress1"></div></div>
+        <span class="step-counter" id="counter1">1 / 4</span>
+        <button class="nav-btn next" id="next1" onclick="nextStep(1)">التالي →</button>
+      </div>
+    </div>
+    
+    <!-- QUESTION 2 -->
+    <div id="q2-content" class="hidden">
+      <div class="question-box">
+        <h3>السؤال الثاني: مسيرة القطار</h3>
+        <p>بدأ أحد القطارات الانطلاق مسيرة من السكون من إحدى المحطات وبعجلة تزايدية مقدارها <span class="math-inline">1.2 m/s²</span> لمدة <span class="math-inline">10 sec</span>، ثم سار بسرعة منتظمة لمدة <span class="math-inline">30 sec</span> ثم بعجلة تصغيرية مقدارها <span class="math-inline">2.4 m/s²</span> إلى أن توقف في المحطة التالية. أوجد المسافة بين المحطتين بيانياً.</p>
+      </div>
+      
+      <div class="audio-bar">
+        <button class="audio-btn" id="audioBtn2" onclick="toggleSpeech(2)">▶</button>
+        <span class="audio-text" id="audioText2">اضغط للاستماع للشرح الصوتي</span>
+      </div>
+      
+      <div class="graph-container">
+        <div class="graph-title">📊 الرسم البياني للسرعة-الزمن</div>
+        <canvas id="velocityGraph" width="700" height="350"></canvas>
+      </div>
+      
+      <div id="q2-steps">
+        <div class="step-card" data-step="1">
+          <h4>المرحلة الأولى: التسارع (0 → 10 ثانية)</h4>
+          <p>القطار ينطلق من السكون بتسارع <span class="math-inline">f₁ = 1.2 m/s²</span></p>
+          <div class="math-box">
+            tan θ₁ = 1.2 = v/10<br>
+            <span class="highlight">v = 12 m/s</span> ← السرعة القصوى
+          </div>
+          <p>المسافة المقطوعة في هذه المرحلة:</p>
+          <div class="math-box">
+            x₁ = ½ × t₁ × v = ½ × 10 × 12<br>
+            <span class="highlight">x₁ = 60 متر</span>
+          </div>
+        </div>
+        
+        <div class="step-card" data-step="2">
+          <h4>المرحلة الثانية: السرعة المنتظمة (10 → 40 ثانية)</h4>
+          <p>القطار يسير بسرعة ثابتة <span class="math-inline">v = 12 m/s</span> لمدة 30 ثانية</p>
+          <div class="math-box">
+            x₂ = v × t₂ = 12 × 30<br>
+            <span class="highlight">x₂ = 360 متر</span>
+          </div>
+        </div>
+        
+        <div class="step-card" data-step="3">
+          <h4>المرحلة الثالثة: التباطؤ (40 → 45 ثانية)</h4>
+          <p>القطار يتباطأ بعجلة <span class="math-inline">f₃ = -2.4 m/s²</span> حتى التوقف</p>
+          <div class="math-box">
+            tan(π - θ₂) = -tan θ₂ = -2.4<br>
+            2.4 = v/t₃ = 12/t₃<br>
+            <span class="highlight">t₃ = 5 ثوانٍ</span>
+          </div>
+          <p>المسافة المقطوعة في التباطؤ:</p>
+          <div class="math-box">
+            x₃ = ½ × t₃ × v = ½ × 5 × 12<br>
+            <span class="highlight">x₃ = 30 متر</span>
+          </div>
+        </div>
+        
+        <div class="result-box">
+          <h3>🎯 المسافة الكلية بين المحطتين</h3>
+          <div class="math-box" style="margin-top:10px; font-size:1.5rem;">
+            x = x₁ + x₂ + x₃ = 60 + 360 + 30<br><br>
+            <span class="highlight" style="font-size:2rem;">x = 450 متر</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="nav-controls">
+        <button class="nav-btn" id="prev2" onclick="prevStep(2)" disabled>← السابق</button>
+        <div class="progress-bar"><div class="progress-fill" id="progress2"></div></div>
+        <span class="step-counter" id="counter2">1 / 4</span>
+        <button class="nav-btn next" id="next2" onclick="nextStep(2)">التالي →</button>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<script>
+  let currentTab = 0;
+  let currentStep = { 1: 0, 2: 0 };
+  const totalSteps = { 1: 4, 2: 4 };
+  let speechUtterance = null;
+  let isSpeaking = false;
+  
+  const speechTexts = {
+    1: [
+      "الخطوة الأولى: إيجاد العلاقة بين السرعة والزمن. السرعة هي المشتقة الأولى للإزاحة بالنسبة للزمن. عندما نشتق المعادلة x تساوي k في واحد ناقص e أس سالب k t، نحصل على v تساوي k تربيع في e أس سالب k t. إذن العلاقة بين السرعة والزمن هي v تساوي k تربيع e أس سالب k t.",
+      "الخطوة الثانية: إيجاد العلاقة بين السرعة والإزاحة. من المعادلة الأصلية، x تساوي k ناقص k e أس سالب k t. إذن k e أس سالب k t تساوي k ناقص x. بالتعويض في معادلة السرعة، نحصل على v تساوي k في k ناقص x. إذن العلاقة بين السرعة والإزاحة هي v تساوي k في k ناقص x.",
+      "الخطوة الثالثة: إيجاد العلاقة بين المجلة والإزاحة. المجلة تساوي السرعة ضرب dv على dx. بالتعويض نحصل على f تساوي k في k ناقص x ضرب سالب k. إذن f تساوي سالب k تربيع في k ناقص x.",
+      "النتيجة النهائية: العلاقة بين السرعة والزمن هي v تساوي k تربيع e أس سالب k t. العلاقة بين السرعة والإزاحة هي v تساوي k في k ناقص x. والعلاقة بين المجلة والإزاحة هي f تساوي سالب k تربيع في k ناقص x."
+    ],
+    2: [
+      "المرحلة الأولى: التسارع. القطار ينطلق من السكون بتسارع واحد فاصلة اثنين متر لكل ثانية تربيع. tan theta واحد تساوي واحد فاصلة اثنين وتساوي v على عشرة. إذن السرعة القصوى تساوي اثني عشر متر في الثانية. المسافة المقطوعة في هذه المرحلة تساوي نصف في عشرة في اثني عشر، أي ستون متر.",
+      "المرحلة الثانية: السرعة المنتظمة. القطار يسير بسرعة ثابتة اثني عشر متر في الثانية لمدة ثلاثين ثانية. المسافة المقطوعة تساوي اثني عشر ضرب ثلاثين، أي ثلاثمائة وستون متر.",
+      "المرحلة الثالثة: التباطؤ. القطار يتباطأ بعجلة سالب اثنين فاصلة أربعة. tan pi ناقص theta اثنين تساوي سالب tan theta اثنين وتساوي سالب اثنين فاصلة أربعة. إذن اثنين فاصلة أربعة تساوي v على t ثلاثة، و t ثلاثة تساوي اثني عشر على اثنين فاصلة أربعة أي خمس ثوانٍ. المسافة المقطوعة في التباطؤ تساوي نصف في خمسة في اثني عشر، أي ثلاثون متر.",
+      "النتيجة النهائية: المسافة الكلية بين المحطتين تساوي مجموع المسافات الثلاث. ستون زائد ثلاثمائة وستون زائد ثلاثون يساوي أربعمائة وخمسون متر. إذن المسافة بين المحطتين هي أربعمائة وخمسون متر."
+    ]
+  };
+  
+  function switchTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === tab);
+    });
+    document.getElementById('q1-content').classList.toggle('hidden', tab !== 0);
+    document.getElementById('q2-content').classList.toggle('hidden', tab !== 1);
+    stopSpeech();
+    if (tab === 1) setTimeout(drawGraph, 100);
+    updateStepVisibility(tab === 0 ? 1 : 2);
+  }
+  
+  function updateStepVisibility(qNum) {
+    const container = document.getElementById('q' + qNum + '-steps');
+    const cards = container.querySelectorAll('.step-card, .result-box');
+    cards.forEach((card, i) => {
+      if (i <= currentStep[qNum]) {
+        card.classList.add('visible');
+        card.classList.remove('hidden');
+      } else {
+        card.classList.remove('visible');
+        card.style.opacity = '0.3';
+      }
+    });
+    document.getElementById('prev' + qNum).disabled = currentStep[qNum] === 0;
+    document.getElementById('next' + qNum).disabled = currentStep[qNum] === totalSteps[qNum] - 1;
+    const progress = ((currentStep[qNum] + 1) / totalSteps[qNum]) * 100;
+    document.getElementById('progress' + qNum).style.width = progress + '%';
+    document.getElementById('counter' + qNum).textContent = (currentStep[qNum] + 1) + ' / ' + totalSteps[qNum];
+  }
+  
+  function nextStep(qNum) {
+    if (currentStep[qNum] < totalSteps[qNum] - 1) {
+      currentStep[qNum]++;
+      updateStepVisibility(qNum);
+      playStepSpeech(qNum, currentStep[qNum]);
+    }
+  }
+  
+  function prevStep(qNum) {
+    if (currentStep[qNum] > 0) {
+      currentStep[qNum]--;
+      updateStepVisibility(qNum);
+      playStepSpeech(qNum, currentStep[qNum]);
+    }
+  }
+  
+  function stopSpeech() {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    isSpeaking = false;
+    document.querySelectorAll('.audio-btn').forEach(btn => {
+      btn.classList.remove('playing');
+      btn.textContent = '▶';
+    });
+    document.querySelectorAll('.audio-text').forEach(txt => {
+      txt.textContent = 'اضغط للاستماع للشرح الصوتي';
+    });
+  }
+  
+  function playStepSpeech(qNum, step) {
+    stopSpeech();
+    if (!window.speechSynthesis) {
+      document.getElementById('audioText' + qNum).textContent = 'المتصفح لا يدعم الصوت';
+      return;
+    }
+    const text = speechTexts[qNum][step];
+    speechUtterance = new SpeechSynthesisUtterance(text);
+    speechUtterance.lang = 'ar-SA';
+    speechUtterance.rate = 0.85;
+    speechUtterance.pitch = 0.9;
+    const voices = window.speechSynthesis.getVoices();
+    const arVoice = voices.find(v => v.lang.includes('ar'));
+    if (arVoice) speechUtterance.voice = arVoice;
+    speechUtterance.onstart = () => {
+      isSpeaking = true;
+      document.getElementById('audioBtn' + qNum).classList.add('playing');
+      document.getElementById('audioBtn' + qNum).textContent = '⏸';
+      document.getElementById('audioText' + qNum).textContent = '🔊 يتم تشغيل الشرح - الخطوة ' + (step + 1);
+    };
+    speechUtterance.onend = () => {
+      isSpeaking = false;
+      document.getElementById('audioBtn' + qNum).classList.remove('playing');
+      document.getElementById('audioBtn' + qNum).textContent = '▶';
+      document.getElementById('audioText' + qNum).textContent = 'اضغط للاستماع للشرح الصوتي';
+    };
+    window.speechSynthesis.speak(speechUtterance);
+  }
+  
+  function toggleSpeech(qNum) {
+    if (isSpeaking) stopSpeech();
+    else playStepSpeech(qNum, currentStep[qNum]);
+  }
+  
+  function drawGraph() {
+    const canvas = document.getElementById('velocityGraph');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const navy = '#1E3A5F';
+    const gold = '#C9A84C';
+    const gridColor = '#E0E0E0';
+    const left = 60, right = 40, top = 40, bottom = 60;
+    const gw = w - left - right;
+    const gh = h - top - bottom;
+    const tMax = 50;
+    const vMax = 15;
+    const sx = gw / tMax;
+    const sy = gh / vMax;
+    ctx.fillStyle = '#FAFAFA';
+    ctx.fillRect(left, top, gw, gh);
+    ctx.strokeStyle = gridColor;
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 10; i++) {
+      const x = left + (i * 5) * sx;
+      ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + gh); ctx.stroke();
+    }
+    for (let i = 0; i <= 5; i++) {
+      const y = top + gh - (i * 3) * sy;
+      ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + gw, y); ctx.stroke();
+    }
+    ctx.strokeStyle = navy;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(left, top + gh);
+    ctx.lineTo(left + gw, top + gh);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(left, top);
+    ctx.lineTo(left, top + gh);
+    ctx.stroke();
+    ctx.fillStyle = navy;
+    ctx.font = 'bold 14px "Noto Naskh Arabic", serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('t (sec)', left + gw/2, h - 10);
+    ctx.save();
+    ctx.translate(20, top + gh/2);
+    ctx.rotate(-Math.PI/2);
+    ctx.fillText('v (m/s)', 0, 0);
+    ctx.restore();
+    ctx.font = '12px "Noto Naskh Arabic", serif';
+    for (let i = 0; i <= 50; i += 10) {
+      const x = left + i * sx;
+      ctx.fillText(i.toString(), x, top + gh + 20);
+    }
+    for (let i = 0; i <= 15; i += 3) {
+      const y = top + gh - i * sy;
+      ctx.fillText(i.toString(), left - 15, y + 5);
+    }
+    const p0 = { x: left, y: top + gh };
+    const p1 = { x: left + 10 * sx, y: top + gh - 12 * sy };
+    const p2 = { x: left + 40 * sx, y: top + gh - 12 * sy };
+    const p3 = { x: left + 45 * sx, y: top + gh };
+    ctx.fillStyle = 'rgba(201, 168, 76, 0.2)';
+    ctx.beginPath();
+    ctx.moveTo(p0.x, p0.y);
+    ctx.lineTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.lineTo(p3.x, p3.y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(p0.x, p0.y);
+    ctx.lineTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.lineTo(p3.x, p3.y);
+    ctx.stroke();
+    const points = [p0, p1, p2, p3];
+    const labels = ['O', 'A', 'B', 'C'];
+    points.forEach((p, i) => {
+      ctx.fillStyle = navy;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = gold;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = navy;
+      ctx.font = 'bold 14px serif';
+      ctx.fillText(labels[i], p.x + 10, p.y - 10);
+    });
+    ctx.fillStyle = navy;
+    ctx.font = 'bold 13px "Noto Naskh Arabic", serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('تسارع', left + 5 * sx, top + gh - 2 * sy);
+    ctx.fillText('سرعة منتظمة', left + 25 * sx, top + gh - 14 * sy);
+    ctx.fillText('تباطؤ', left + 42.5 * sx, top + gh - 2 * sy);
+    ctx.fillStyle = navy;
+    ctx.font = 'bold 12px "Noto Naskh Arabic", serif';
+    ctx.fillText('x₁ = 60m', left + 5 * sx, top + gh - 6 * sy);
+    ctx.fillText('x₂ = 360m', left + 25 * sx, top + gh - 6 * sy);
+    ctx.fillText('x₃ = 30m', left + 42.5 * sx, top + gh - 6 * sy);
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = navy;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p1.x, top + gh);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(p2.x, p2.y);
+    ctx.lineTo(p2.x, top + gh);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(p3.x, p3.y);
+    ctx.lineTo(p3.x, top + gh);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = navy;
+    ctx.font = '12px "Noto Naskh Arabic", serif';
+    ctx.fillText('t₁=10', left + 5 * sx, top + gh + 35);
+    ctx.fillText('t₂=30', left + 25 * sx, top + gh + 35);
+    ctx.fillText('t₃=5', left + 42.5 * sx, top + gh + 35);
+  }
+  
+  window.onload = () => {
+    if (window.speechSynthesis) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+    updateStepVisibility(1);
+    updateStepVisibility(2);
+  };
+</script>
+
+</body>
+</html>'''
+
+with open('/mnt/agents/output/physics_lesson.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("✅ File saved successfully!")
+print(f"📄 Size: {len(html_content):,} characters")
